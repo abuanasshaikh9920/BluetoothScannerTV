@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_screen"
+    android:paddingStart="48dp"
+    android:paddingEnd="48dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="28dp">
+
+    <!-- ================= LEFT: DEVICE LIST ================= -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.7"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_bluetooth"
+                android:tint="#FF3B82F6"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="@string/devices"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#FFE8EEF9" />
+
+            <TextView
+                android:id="@+id/tvCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textSize="16sp"
+                android:textColor="#FF8FA3BF"
+                android:text="0 found" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="#FF1E2C45" />
+
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="@string/empty"
+            android:textSize="18sp"
+            android:lineSpacingExtra="6dp"
+            android:textColor="#FF8FA3BF" />
+
+        <ScrollView
+            android:id="@+id/deviceScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="14dp"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            android:scrollbarStyle="outsideOverlay"
+            android:fadeScrollbars="false"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/deviceList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- ================= RIGHT: SCAN & HID PANEL ================= -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.05"
+        android:layout_marginStart="32dp"
+        android:background="@drawable/bg_panel"
+        android:fillViewport="true"
+        android:fadeScrollbars="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="22dp">
+
+            <ImageView
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:src="@drawable/ic_bluetooth"
+                android:tint="#FF3B82F6"
+                android:contentDescription="@string/app_name" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/app_name"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#FFE8EEF9" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:minLines="2"
+                android:text="@string/ready"
+                android:textSize="16sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#FF8FA3BF" />
+
+            <ProgressBar
+                android:id="@+id/pbScan"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginTop="10dp"
+                android:indeterminateTint="#FF3B82F6"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnScan"
+                android:layout_width="match_parent"
+                android:layout_height="68dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_btn"
+                android:stateListAnimator="@null"
+                android:text="@string/scan_devices"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFFFF"
+                android:letterSpacing="0.05"
+                android:focusable="true"
+                android:nextFocusDown="@+id/btnFilter" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnFilter"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_item"
+                    android:stateListAnimator="@null"
+                    android:text="@string/filter_all"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFE8EEF9"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/btnScan"
+                    android:nextFocusRight="@+id/btnHidPerms" />
+
+                <Button
+                    android:id="@+id/btnHidPerms"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_item"
+                    android:stateListAnimator="@null"
+                    android:text="@string/hid_settings"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FF93C5FD"
+                    android:focusable="true"
+                    android:nextFocusUp="@+id/btnScan"
+                    android:nextFocusLeft="@+id/btnFilter" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvConnected"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FF34D399" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="#FF1E2C45" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/hint"
+                android:textSize="13sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#FF6B7F9C" />
+
+            <TextView
+                android:id="@+id/tvDiag"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#FF5C7A99"
+                android:text="BT --" />
+
+            <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/version"
+                android:textSize="11sp"
+                android:textColor="#FF4E617D" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

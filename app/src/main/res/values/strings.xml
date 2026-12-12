@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bluetooth Scanner</string>
+    <string name="devices">Devices</string>
+    <string name="scan_devices">SCAN DEVICES</string>
+    <string name="stop_scan">STOP SCAN</string>
+    <string name="filter_all">SHOW: ALL SIGNALS</string>
+    <string name="filter_hid">SHOW: HID ONLY</string>
+    <string name="hid_settings">HID &amp; TV PERMISSIONS</string>
+    <string name="ready">Ready to scan</string>
+    <string name="empty">No Bluetooth signals found yet.\nPress SCAN DEVICES on the right.\nMake sure the device is powered on or in pairing mode.</string>
+    <string name="version">v1.8 - build 2026-12-12</string>
+    <string name="hint">Tap or press OK on any Bluetooth device to pair and connect HID permission for Android TV / Google TV.</string>
+</resources>
